@@ -4,6 +4,7 @@ import { KeyRound, LogIn } from "lucide-react";
 import { anmelden, oidcStartUrl, type AuthStatus } from "../../lib/anmeldungactions";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { FELDLAENGEN } from "../../lib/feldlaengen";
 
 
 /** Benutzername + Passwort (Standard), dazu der OIDC-Button, wenn eingerichtet. */
@@ -40,12 +41,12 @@ export default function AnmeldeFormular({ status, fehler: anfangsFehler }: {
             <form onSubmit={absenden} className="space-y-3">
                 <label className="block space-y-1 text-sm font-medium">
                     <span>Benutzername</span>
-                    <Input className="h-11" autoComplete="username" autoCapitalize="none" value={benutzername}
+                    <Input className="h-11" autoComplete="username" autoCapitalize="none" maxLength={FELDLAENGEN.benutzername} value={benutzername}
                         onChange={(e) => setBenutzername(e.target.value)} required autoFocus />
                 </label>
                 <label className="block space-y-1 text-sm font-medium">
                     <span>Passwort</span>
-                    <Input className="h-11" type="password" autoComplete="current-password" value={passwort}
+                    <Input className="h-11" type="password" autoComplete="current-password" maxLength={FELDLAENGEN.passwort} value={passwort}
                         onChange={(e) => setPasswort(e.target.value)} required />
                 </label>
                 <Button type="submit" className="h-12 w-full text-base" disabled={laeuft || !benutzername || !passwort}>

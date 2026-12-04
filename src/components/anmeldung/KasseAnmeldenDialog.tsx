@@ -7,6 +7,7 @@ import { useAnmeldungStore } from "../../stores/useAnmeldungStore";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
+import { FELDLAENGEN } from "../../lib/feldlaengen";
 
 /**
  * "Kasse anmelden": macht die persönliche Anmeldung an dieser Kasse dauerhaft (Recht geraete.anmelden).
@@ -63,13 +64,13 @@ export default function KasseAnmeldenDialog({ offen, onOffen }: { offen: boolean
                     {fehler && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{fehler}</p>}
                     <label className="block space-y-1 text-sm font-medium">
                         <span>Name der Kasse (optional)</span>
-                        <Input className="h-11" maxLength={100} placeholder="z.B. Kasse vorne" value={name}
+                        <Input className="h-11" maxLength={FELDLAENGEN.geraetName} placeholder="z.B. Kasse vorne" value={name}
                             onChange={(e) => setName(e.target.value)} />
                     </label>
                     {mitPasswort ? (
                         <label className="block space-y-1 text-sm font-medium">
                             <span>Dein Passwort zur Bestätigung</span>
-                            <Input className="h-11" type="password" autoComplete="current-password" required
+                            <Input className="h-11" type="password" autoComplete="current-password" maxLength={FELDLAENGEN.geraetPasswort} required
                                 value={passwort} onChange={(e) => setPasswort(e.target.value)} />
                         </label>
                     ) : (
