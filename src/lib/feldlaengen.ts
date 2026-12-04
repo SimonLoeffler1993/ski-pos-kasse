@@ -5,10 +5,8 @@ export const FELDLAENGEN = {
     quittungEmail: 100,
     // benutzer.py: AnmeldenAnfrage.benutzername
     benutzername: 50,
-    // benutzer.py: AnmeldenAnfrage.passwort, EigenesPasswort.alt/.neu
+    // benutzer.py: AnmeldenAnfrage.passwort, EigenesPasswort.alt/.neu, GeraetAnmelden.passwort
     passwort: 256,
-    // benutzer.py: GeraetAnmelden.passwort (Bestätigung bei „Kasse anmelden“)
-    geraetPasswort: 200,
     // benutzer.py: GeraetAnmelden.name
     geraetName: 100,
 } as const;

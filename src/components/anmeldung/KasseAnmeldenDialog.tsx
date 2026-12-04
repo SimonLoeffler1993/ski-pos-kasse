@@ -70,7 +70,7 @@ export default function KasseAnmeldenDialog({ offen, onOffen }: { offen: boolean
                     {mitPasswort ? (
                         <label className="block space-y-1 text-sm font-medium">
                             <span>Dein Passwort zur Bestätigung</span>
-                            <Input className="h-11" type="password" autoComplete="current-password" maxLength={FELDLAENGEN.geraetPasswort} required
+                            <Input className="h-11" type="password" autoComplete="current-password" maxLength={FELDLAENGEN.passwort} required
                                 value={passwort} onChange={(e) => setPasswort(e.target.value)} />
                         </label>
                     ) : (
