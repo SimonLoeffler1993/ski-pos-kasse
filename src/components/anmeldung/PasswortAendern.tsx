@@ -4,6 +4,7 @@ import { bedienerAbmelden, passwortAendern } from "../../lib/anmeldungactions";
 import { useAnmeldungStore } from "../../stores/useAnmeldungStore";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { FELDLAENGEN } from "../../lib/feldlaengen";
 import AnmeldeRahmen from "./AnmeldeRahmen";
 
 /** Nach dem Startpasswort bzw. Zurücksetzen durch einen Admin muss das Passwort geändert werden. */
@@ -37,18 +38,18 @@ export default function PasswortAendern() {
                 {benutzer?.hat_passwort && (
                     <label className="block space-y-1 text-sm font-medium">
                         <span>Aktuelles Passwort</span>
-                        <Input className="h-11" type="password" autoComplete="current-password" required
+                        <Input className="h-11" type="password" autoComplete="current-password" maxLength={FELDLAENGEN.passwort} required
                             value={werte.alt} onChange={(e) => setWerte({ ...werte, alt: e.target.value })} />
                     </label>
                 )}
                 <label className="block space-y-1 text-sm font-medium">
                     <span>Neues Passwort</span>
-                    <Input className="h-11" type="password" autoComplete="new-password" required
+                    <Input className="h-11" type="password" autoComplete="new-password" maxLength={FELDLAENGEN.passwort} required
                         value={werte.neu} onChange={(e) => setWerte({ ...werte, neu: e.target.value })} />
                 </label>
                 <label className="block space-y-1 text-sm font-medium">
                     <span>Wiederholen</span>
-                    <Input className="h-11" type="password" autoComplete="new-password" required
+                    <Input className="h-11" type="password" autoComplete="new-password" maxLength={FELDLAENGEN.passwort} required
                         value={werte.wiederholung} onChange={(e) => setWerte({ ...werte, wiederholung: e.target.value })} />
                 </label>
                 <Button type="submit" className="h-12 w-full text-base" disabled={laeuft}>Speichern</Button>

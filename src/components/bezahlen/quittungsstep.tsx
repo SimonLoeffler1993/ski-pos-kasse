@@ -6,6 +6,7 @@ import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../u
 import { API_URL } from "../../config";
 import { useQuittungMail } from "../../hooks/useQuittungMail";
 import { holeTicket } from "../../lib/anmeldungactions";
+import { FELDLAENGEN } from "../../lib/feldlaengen";
 
 type QuittungsSchrittProps = {
     bezahlData: BezahlenResponse;
@@ -108,6 +109,7 @@ export default function QuittungsSchritt({ bezahlData, gesamtbetrag, onFertig }:
                             inputMode="email"
                             autoComplete="off"
                             placeholder="E-Mail Adresse"
+                            maxLength={FELDLAENGEN.quittungEmail}
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             disabled={isPending}
