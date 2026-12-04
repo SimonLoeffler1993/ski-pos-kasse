@@ -10,6 +10,9 @@ RUN npm run build
 
 # --- Runtime-Stage ---
 FROM nginx:alpine
+# Sicherheitsupdates des Basis-Images einspielen (busybox, openssl, libxml2, …)
+RUN apk upgrade --no-cache
+
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
