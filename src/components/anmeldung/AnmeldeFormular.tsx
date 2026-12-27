@@ -35,6 +35,11 @@ export default function AnmeldeFormular({ status, fehler: anfangsFehler }: {
         window.location.href = oidcStartUrl();
     };
 
+    // Voller Seitenwechsel: vergisst auch einen angezeigten OIDC-Fehler
+    const ohneAnmeldung = () => {
+        window.location.replace(window.location.pathname);
+    };
+
     return (
         <div className="space-y-4">
             {fehler && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{fehler}</p>}
@@ -56,6 +61,11 @@ export default function AnmeldeFormular({ status, fehler: anfangsFehler }: {
             {status?.oidc.aktiv && (
                 <Button type="button" variant="outline" className="h-12 w-full text-base" onClick={oidc}>
                     <KeyRound /> {status.oidc.button_text}
+                </Button>
+            )}
+            {status && !status.anmeldung_erzwungen && (
+                <Button type="button" variant="ghost" className="h-12 w-full text-base" onClick={ohneAnmeldung}>
+                    Ohne Anmeldung weiter
                 </Button>
             )}
         </div>

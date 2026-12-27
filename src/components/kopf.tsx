@@ -3,7 +3,7 @@ import { useState } from "react";
 import { LogIn, LogOut, MonitorSmartphone, UserRound, Users } from "lucide-react";
 
 import { APP_NAME } from "../config";
-import { bedienerAbmelden } from "../lib/anmeldungactions";
+import { bedienerAbmelden, bedienerWechseln } from "../lib/anmeldungactions";
 import { useAnmeldungStore } from "../stores/useAnmeldungStore";
 import KasseAnmeldenDialog from "./anmeldung/KasseAnmeldenDialog";
 
@@ -32,7 +32,7 @@ export default function Kopf() {
                             <MonitorSmartphone className="size-4" /> Kasse anmelden
                         </button>
                     )}
-                    <button type="button" onClick={() => bedienerAbmelden()} className={KNOPF}>
+                    <button type="button" onClick={() => (dauerhaft ? bedienerWechseln() : bedienerAbmelden())} className={KNOPF}>
                         {dauerhaft ? <><Users className="size-4" /> Wechseln</> : <><LogOut className="size-4" /> Abmelden</>}
                     </button>
                     {!dauerhaft && darfAnmelden && <KasseAnmeldenDialog key={String(dialog)} offen={dialog} onOffen={setDialog} />}

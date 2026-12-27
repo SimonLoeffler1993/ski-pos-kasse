@@ -1,6 +1,6 @@
 import { Users } from "lucide-react";
 
-import { bedienerAbmelden } from "../../lib/anmeldungactions";
+import { bedienerWechseln } from "../../lib/anmeldungactions";
 import { Button } from "../ui/button";
 import AnmeldeRahmen from "./AnmeldeRahmen";
 
@@ -11,7 +11,7 @@ export default function KeineBerechtigung({ name }: { name: string }) {
             <p className="text-center text-sm text-slate-500">
                 Deinen Gruppen fehlt das Recht „Kasse bedienen“. Ein Admin kann es im Center unter Verwalten → Benutzer vergeben.
             </p>
-            <Button className="h-12 w-full text-base" onClick={() => bedienerAbmelden()}>
+            <Button className="h-12 w-full text-base" onClick={() => bedienerWechseln()}>
                 <Users /> Wechseln
             </Button>
         </AnmeldeRahmen>
