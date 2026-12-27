@@ -52,7 +52,8 @@ function useOidcRueckkehr(): string | null {
 
 /**
  * Zeigt die Kasse nur mit Anmeldung bzw., solange die Anmeldung nicht erzwungen ist, auch ohne.
- * Eine dauerhaft angemeldete Kasse verlangt immer einen Bediener (Bedienerauswahl); eine persönliche Anmeldung
+ * Eine dauerhaft angemeldete Kasse verlangt bei erzwungener Anmeldung immer einen Bediener (Bedienerauswahl),
+ * sonst nur nach "Anmelden" bzw. "Wechseln"; eine persönliche Anmeldung
  * endet mit dem Abmelden bzw. nach Inaktivität, danach kommt wieder das Anmeldeformular.
  */
 export default function AnmeldeSperre({ children }: { children: ReactNode }) {
@@ -100,8 +101,11 @@ export default function AnmeldeSperre({ children }: { children: ReactNode }) {
         return <KeineBerechtigung name={benutzer.anzeigename} />;
     }
     if (bedienerToken) return <>{children}</>;
-    if (geraetToken && dauerhaft) return <BedienerAuswahl status={status} />;
     if (isPending) return <AnmeldeRahmen titel="Verbinde…">{null}</AnmeldeRahmen>;
+    // Status unbekannt (API nicht erreichbar): wie mit Pflicht
+    if (geraetToken && dauerhaft && (!status || status.anmeldung_erzwungen || oidcFehler || anmeldenGewuenscht)) {
+        return <BedienerAuswahl status={status} fehler={oidcFehler} />;
+    }
     // Kasse ohne Anmeldung: im Übergang bzw. wenn die Gruppe "Ohne Anmeldung" kassieren darf
     const gastRechte = status?.ohne_anmeldung.rechte ?? [];
     const ohneAnmeldungErlaubt = !status?.anmeldung_erzwungen || gastRechte.includes("*") || gastRechte.includes("kasse.kassieren");

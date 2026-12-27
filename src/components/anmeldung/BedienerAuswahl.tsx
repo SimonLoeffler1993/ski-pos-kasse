@@ -10,7 +10,11 @@ import AnmeldeRahmen from "./AnmeldeRahmen";
 import PinFeld from "./PinFeld";
 
 /** Bedienerwechsel: Passwort als Standard, Kacheln mit PIN für alle, die sich eine PIN festgelegt haben. */
-export default function BedienerAuswahl({ status }: { status: AuthStatus | undefined }) {
+export default function BedienerAuswahl({ status, fehler: anfangsFehler }: {
+    status: AuthStatus | undefined;
+    // Fehler aus der OIDC-Rückleitung
+    fehler?: string | null;
+}) {
     const geraetName = useAnmeldungStore((s) => s.geraetName);
     const { data: kacheln = [] } = useQuery({ queryKey: ["kacheln"], queryFn: holeKacheln, staleTime: 0 });
     const [gewaehlt, setGewaehlt] = useState<Kachel | null>(null);
@@ -53,7 +57,7 @@ export default function BedienerAuswahl({ status }: { status: AuthStatus | undef
                     ))}
                 </div>
             )}
-            <AnmeldeFormular status={status} />
+            <AnmeldeFormular status={status} fehler={anfangsFehler} />
             <div className="flex justify-end border-t pt-3">
                 <Button variant="ghost" size="sm" onClick={() => window.confirm("Diese Kasse abmelden?") && geraetAbmelden()}>
                     <LogOut /> Kasse abmelden

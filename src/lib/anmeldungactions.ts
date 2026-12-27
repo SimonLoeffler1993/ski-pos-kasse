@@ -113,6 +113,12 @@ export async function bedienerAbmelden(): Promise<void> {
     else bedienerVergessen();
 }
 
+/** Bediener abmelden und die Anmeldung zeigen, auch wenn die Kasse ohne Anmeldung nutzbar wäre. */
+export async function bedienerWechseln(): Promise<void> {
+    window.location.hash = "#anmelden";
+    await bedienerAbmelden();
+}
+
 async function geraetAntwort(response: Response, standard: string): Promise<KassenGeraet> {
     if (!response.ok) {
         const fehler = await fehlerAus(response, standard);
